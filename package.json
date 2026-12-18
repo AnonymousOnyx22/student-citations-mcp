@@ -1,6 +1,6 @@
 {
   "name": "student-citations-mcp",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Citation MCP server for AI apps. A citation generator that builds APA, MLA and Chicago citations from a DOI, an ISBN or typed details, with matching in text citations, works cited entries and BibTeX export for reference managers. No account.",
   "type": "module",
   "main": "build/src/index.js",
@@ -83,12 +83,12 @@
   },
   "mcpName": "io.github.AnonymousOnyx22/student-citations-mcp",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.6.0",
-    "vitest": "^5.0.5"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

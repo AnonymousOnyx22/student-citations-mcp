@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.9
+
+- Update dependencies, including the MCP SDK (1.32.3), TypeScript 7.1 and Vitest 5.1.
 
 - Add a ris style to format_citation, format_bibliography, cite_from_doi, cite_from_isbn, cite_from_arxiv and cite_from_url, so a citation or a whole list can go straight into Zotero, EndNote or Mendeley.
 - find_doi now ends each match with a line like "Cite it: cite_from_doi 10.1000/example", so you can copy it straight into your next prompt.
