@@ -5,7 +5,7 @@
   ],
   "name": "io.github.AnonymousOnyx22/student-citations-mcp",
   "description": "Citation generator MCP server. APA 7, MLA 9 and Chicago author date citations from a DOI, an ISBN, an arXiv ID or typed details, with in text citations. No account.",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "repository": {
     "url": "https://github.com/AnonymousOnyx22/student-citations-mcp",
     "source": "github"
@@ -40,21 +40,41 @@
       "description": "Format a journal article, book, website, book chapter, thesis, report, dataset or preprint as a citation in APA 7, MLA 9, Chicago author date, Harvard, IEEE, BibTeX or RIS, from details you provide. Inputs: type (journal, book, website, chapter, thesis, report, dataset or preprint), title, and optional authors (family plus given names), year, container, publisher, city, edition, editors, translators, volume, issue, pages, doi, url, date_text, accessed, institution, degree, repository, report_number and style (apa7, mla9, chicago-ad, harvard, ieee, bibtex, ris or all). Pass all to get all three styles in one reply, each one with its style name on the line above it. Pass bibtex to get one .bib entry for a reference manager. Pass ris to get one RIS record that Zotero, EndNote and Mendeley import. Editors and translators are for books and take the same shape as authors: a book with editors and no authors puts the editors where the author goes, and a book with authors too carries the other names after the title, in the spot each style uses. Example prompt: \"Cite this journal article in APA 7: Learning to learn by John Kenneth Smith and Alice Jones, 2020, Journal of Study Skills, volume 4, issue 2, pages 11-25.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["type", "title"],
+        "required": [
+          "type",
+          "title"
+        ],
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["journal", "book", "website", "chapter", "thesis", "report", "dataset", "preprint"],
+            "enum": [
+              "journal",
+              "book",
+              "website",
+              "chapter",
+              "thesis",
+              "report",
+              "dataset",
+              "preprint"
+            ],
             "description": "Source type."
           },
           "authors": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["family"],
+              "required": [
+                "family"
+              ],
               "properties": {
-                "family": { "type": "string", "description": "Last name" },
-                "given": { "type": "string", "description": "First and middle names" }
+                "family": {
+                  "type": "string",
+                  "description": "Last name"
+                },
+                "given": {
+                  "type": "string",
+                  "description": "First and middle names"
+                }
               }
             },
             "default": [],
@@ -64,10 +84,18 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["family"],
+              "required": [
+                "family"
+              ],
               "properties": {
-                "family": { "type": "string", "description": "Last name" },
-                "given": { "type": "string", "description": "First and middle names" }
+                "family": {
+                  "type": "string",
+                  "description": "Last name"
+                },
+                "given": {
+                  "type": "string",
+                  "description": "First and middle names"
+                }
               }
             },
             "description": "Editors of a book or a chapter, same shape as authors. When a book has editors and no authors, they take the author's place in the citation."
@@ -76,34 +104,101 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["family"],
+              "required": [
+                "family"
+              ],
               "properties": {
-                "family": { "type": "string", "description": "Last name" },
-                "given": { "type": "string", "description": "First and middle names" }
+                "family": {
+                  "type": "string",
+                  "description": "Last name"
+                },
+                "given": {
+                  "type": "string",
+                  "description": "First and middle names"
+                }
               }
             },
             "description": "Translators of a book, same shape as authors."
           },
-          "year": { "type": "string", "description": "Publication year as text, like \"2020\"." },
-          "title": { "type": "string", "description": "The title of the source." },
-          "container": { "type": "string", "description": "Journal name, the book title for a chapter, or website name. Required for a journal article and for a chapter, since without it the citation would be missing the work it appears in." },
-          "publisher": { "type": "string", "description": "Publisher name." },
-          "city": { "type": "string", "description": "Publisher city, used by Chicago for books." },
-          "edition": { "type": "string", "description": "For example \"2nd\"." },
-          "volume": { "type": "string", "description": "Volume number as text." },
-          "issue": { "type": "string", "description": "Issue number as text." },
-          "pages": { "type": "string", "description": "For example \"11-25\"." },
-          "doi": { "type": "string", "description": "A DOI for the source." },
-          "url": { "type": "string", "description": "A URL for the source." },
-          "date_text": { "type": "string", "description": "Website date as you want it shown, like \"2026, October 14\" for APA or \"14 Oct. 2026\" for MLA." },
-          "accessed": { "type": "string", "description": "MLA access date, like \"14 Oct. 2026\"." },
-          "institution": { "type": "string", "description": "The university or organisation behind a thesis, a report or a dataset." },
-          "degree": { "type": "string", "description": "The degree of a thesis, like \"Ph.D.\"." },
-          "repository": { "type": "string", "description": "Where a preprint was posted, like arXiv." },
-          "report_number": { "type": "string", "description": "The number of a report or a standard." },
+          "year": {
+            "type": "string",
+            "description": "Publication year as text, like \"2020\"."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the source."
+          },
+          "container": {
+            "type": "string",
+            "description": "Journal name, the book title for a chapter, or website name. Required for a journal article and for a chapter, since without it the citation would be missing the work it appears in."
+          },
+          "publisher": {
+            "type": "string",
+            "description": "Publisher name."
+          },
+          "city": {
+            "type": "string",
+            "description": "Publisher city, used by Chicago for books."
+          },
+          "edition": {
+            "type": "string",
+            "description": "For example \"2nd\"."
+          },
+          "volume": {
+            "type": "string",
+            "description": "Volume number as text."
+          },
+          "issue": {
+            "type": "string",
+            "description": "Issue number as text."
+          },
+          "pages": {
+            "type": "string",
+            "description": "For example \"11-25\"."
+          },
+          "doi": {
+            "type": "string",
+            "description": "A DOI for the source."
+          },
+          "url": {
+            "type": "string",
+            "description": "A URL for the source."
+          },
+          "date_text": {
+            "type": "string",
+            "description": "Website date as you want it shown, like \"2026, October 14\" for APA or \"14 Oct. 2026\" for MLA."
+          },
+          "accessed": {
+            "type": "string",
+            "description": "MLA access date, like \"14 Oct. 2026\"."
+          },
+          "institution": {
+            "type": "string",
+            "description": "The university or organisation behind a thesis, a report or a dataset."
+          },
+          "degree": {
+            "type": "string",
+            "description": "The degree of a thesis, like \"Ph.D.\"."
+          },
+          "repository": {
+            "type": "string",
+            "description": "Where a preprint was posted, like arXiv."
+          },
+          "report_number": {
+            "type": "string",
+            "description": "The number of a report or a standard."
+          },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex", "all"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex",
+              "all"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee and bibtex, or all to get APA 7, MLA 9 and Chicago author date in one reply with a label above each one."
           }
@@ -115,8 +210,14 @@
             "type": "journal",
             "title": "Learning to learn",
             "authors": [
-              { "family": "Smith", "given": "John Kenneth" },
-              { "family": "Jones", "given": "Alice" }
+              {
+                "family": "Smith",
+                "given": "John Kenneth"
+              },
+              {
+                "family": "Jones",
+                "given": "Alice"
+              }
             ],
             "year": "2020",
             "container": "Journal of Study Skills",
@@ -137,13 +238,17 @@
         "properties": {
           "dois": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "type": "string"
+            },
             "default": [],
             "description": "DOIs to look up on Crossref and add to the list, each one a DOI like 10.1038/nature14539 or a doi.org link."
           },
           "isbns": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "type": "string"
+            },
             "default": [],
             "description": "ISBNs to look up on Open Library and add to the list as books. Dashes are fine."
           },
@@ -152,21 +257,41 @@
             "description": "The sources for the list. Each one takes the same fields as format_citation, so a journal article, a book, a website, a chapter, a thesis, a report, a dataset and a preprint can share one list.",
             "items": {
               "type": "object",
-              "required": ["type", "title"],
+              "required": [
+                "type",
+                "title"
+              ],
               "properties": {
                 "type": {
                   "type": "string",
-                  "enum": ["journal", "book", "website", "chapter", "thesis", "report", "dataset", "preprint"],
+                  "enum": [
+                    "journal",
+                    "book",
+                    "website",
+                    "chapter",
+                    "thesis",
+                    "report",
+                    "dataset",
+                    "preprint"
+                  ],
                   "description": "Source type."
                 },
                 "authors": {
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["family"],
+                    "required": [
+                      "family"
+                    ],
                     "properties": {
-                      "family": { "type": "string", "description": "Last name" },
-                      "given": { "type": "string", "description": "First and middle names" }
+                      "family": {
+                        "type": "string",
+                        "description": "Last name"
+                      },
+                      "given": {
+                        "type": "string",
+                        "description": "First and middle names"
+                      }
                     }
                   },
                   "default": [],
@@ -176,10 +301,18 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["family"],
+                    "required": [
+                      "family"
+                    ],
                     "properties": {
-                      "family": { "type": "string", "description": "Last name" },
-                      "given": { "type": "string", "description": "First and middle names" }
+                      "family": {
+                        "type": "string",
+                        "description": "Last name"
+                      },
+                      "given": {
+                        "type": "string",
+                        "description": "First and middle names"
+                      }
                     }
                   },
                   "description": "Editors of a book or a chapter, same shape as authors. When a book has editors and no authors, they take the author's place in the citation."
@@ -188,37 +321,103 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": ["family"],
+                    "required": [
+                      "family"
+                    ],
                     "properties": {
-                      "family": { "type": "string", "description": "Last name" },
-                      "given": { "type": "string", "description": "First and middle names" }
+                      "family": {
+                        "type": "string",
+                        "description": "Last name"
+                      },
+                      "given": {
+                        "type": "string",
+                        "description": "First and middle names"
+                      }
                     }
                   },
                   "description": "Translators of a book, same shape as authors."
                 },
-                "year": { "type": "string", "description": "Publication year as text, like \"2020\"." },
-                "title": { "type": "string", "description": "The title of the source." },
-                "container": { "type": "string", "description": "Journal name, the book title for a chapter, or website name. Required for a journal article and for a chapter, since without it the citation would be missing the work it appears in." },
-                "publisher": { "type": "string", "description": "Publisher name." },
-                "city": { "type": "string", "description": "Publisher city, used by Chicago for books." },
-                "edition": { "type": "string", "description": "For example \"2nd\"." },
-                "volume": { "type": "string", "description": "Volume number as text." },
-                "issue": { "type": "string", "description": "Issue number as text." },
-                "pages": { "type": "string", "description": "For example \"11-25\"." },
-                "doi": { "type": "string", "description": "A DOI for the source." },
-                "url": { "type": "string", "description": "A URL for the source." },
-                "date_text": { "type": "string", "description": "Website date as you want it shown, like \"2026, October 14\" for APA or \"14 Oct. 2026\" for MLA." },
-                "accessed": { "type": "string", "description": "MLA access date, like \"14 Oct. 2026\"." },
-                "institution": { "type": "string", "description": "The university or organisation behind a thesis, a report or a dataset." },
-                "degree": { "type": "string", "description": "The degree of a thesis, like \"Ph.D.\"." },
-                "repository": { "type": "string", "description": "Where a preprint was posted, like arXiv." },
-                "report_number": { "type": "string", "description": "The number of a report or a standard." }
+                "year": {
+                  "type": "string",
+                  "description": "Publication year as text, like \"2020\"."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The title of the source."
+                },
+                "container": {
+                  "type": "string",
+                  "description": "Journal name, the book title for a chapter, or website name. Required for a journal article and for a chapter, since without it the citation would be missing the work it appears in."
+                },
+                "publisher": {
+                  "type": "string",
+                  "description": "Publisher name."
+                },
+                "city": {
+                  "type": "string",
+                  "description": "Publisher city, used by Chicago for books."
+                },
+                "edition": {
+                  "type": "string",
+                  "description": "For example \"2nd\"."
+                },
+                "volume": {
+                  "type": "string",
+                  "description": "Volume number as text."
+                },
+                "issue": {
+                  "type": "string",
+                  "description": "Issue number as text."
+                },
+                "pages": {
+                  "type": "string",
+                  "description": "For example \"11-25\"."
+                },
+                "doi": {
+                  "type": "string",
+                  "description": "A DOI for the source."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "A URL for the source."
+                },
+                "date_text": {
+                  "type": "string",
+                  "description": "Website date as you want it shown, like \"2026, October 14\" for APA or \"14 Oct. 2026\" for MLA."
+                },
+                "accessed": {
+                  "type": "string",
+                  "description": "MLA access date, like \"14 Oct. 2026\"."
+                },
+                "institution": {
+                  "type": "string",
+                  "description": "The university or organisation behind a thesis, a report or a dataset."
+                },
+                "degree": {
+                  "type": "string",
+                  "description": "The degree of a thesis, like \"Ph.D.\"."
+                },
+                "repository": {
+                  "type": "string",
+                  "description": "Where a preprint was posted, like arXiv."
+                },
+                "report_number": {
+                  "type": "string",
+                  "description": "The number of a report or a standard."
+                }
               }
             }
           },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee or bibtex."
           }
@@ -231,7 +430,12 @@
               {
                 "type": "book",
                 "title": "Introduction to algorithms",
-                "authors": [{ "family": "Cormen", "given": "Thomas H." }],
+                "authors": [
+                  {
+                    "family": "Cormen",
+                    "given": "Thomas H."
+                  }
+                ],
                 "year": "2009",
                 "edition": "3rd",
                 "publisher": "MIT Press"
@@ -240,8 +444,14 @@
                 "type": "journal",
                 "title": "Learning to learn",
                 "authors": [
-                  { "family": "Smith", "given": "John Kenneth" },
-                  { "family": "Jones", "given": "Alice" }
+                  {
+                    "family": "Smith",
+                    "given": "John Kenneth"
+                  },
+                  {
+                    "family": "Jones",
+                    "given": "Alice"
+                  }
                 ],
                 "year": "2020",
                 "container": "Journal of Study Skills",
@@ -261,12 +471,25 @@
       "description": "Look up a DOI on Crossref and format the citation. The Crossref record decides the shape: a journal article, a book or an edited book, a book chapter or a conference paper, a thesis, a report, a dataset or a preprint. Inputs: doi (a DOI like 10.1038/nature14539 or a doi.org link) and style (apa7, mla9, chicago-ad, harvard, ieee, bibtex or all). Pass all to get all three styles in one reply, each one with its style name on the line above it. Pass bibtex to get one .bib entry for a reference manager. Example prompt: \"Cite 10.1038/nature14539 in APA.\" For BibTeX, ask \"Give me BibTeX for this DOI: 10.1038/nature14539.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["doi"],
+        "required": [
+          "doi"
+        ],
         "properties": {
-          "doi": { "type": "string", "description": "A DOI like 10.1038/nature14539, or a doi.org link." },
+          "doi": {
+            "type": "string",
+            "description": "A DOI like 10.1038/nature14539, or a doi.org link."
+          },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex", "all"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex",
+              "all"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee and bibtex, or all to get APA 7, MLA 9 and Chicago author date in one reply with a label above each one."
           }
@@ -287,11 +510,25 @@
       "description": "Search Crossref for the DOI of a paper or a book when you have its title but no DOI. Returns the best matches, 5 by default, each with its title, authors, year, container and DOI, so you can pick the right one and pass the DOI to cite_from_doi. Inputs: title (the title, or as much of it as you know), optional author (a family name to narrow the search) and optional limit (1 to 10 matches). Example prompt: \"Find the DOI for the paper Deep learning by LeCun.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "properties": {
-          "title": { "type": "string", "description": "The title of the paper or book, or as much of it as you know." },
-          "author": { "type": "string", "description": "An author's family name, to narrow the search." },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 10, "default": 5, "description": "How many matches to return, 1 to 10." }
+          "title": {
+            "type": "string",
+            "description": "The title of the paper or book, or as much of it as you know."
+          },
+          "author": {
+            "type": "string",
+            "description": "An author's family name, to narrow the search."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "How many matches to return, 1 to 10."
+          }
         }
       },
       "examples": [
@@ -309,12 +546,25 @@
       "description": "Look up an arXiv ID on arXiv and format the preprint citation in APA 7, MLA 9, Chicago author date, Harvard, IEEE or BibTeX. Inputs: arxiv_id (an ID like 2001.00001 or math/0603452, with an optional version such as v2, or an arxiv.org abs or pdf link) and style (apa7, mla9, chicago-ad, harvard, ieee, bibtex or all). Pass all to get all three styles in one reply, each one with its style name on the line above it. Pass bibtex to get one .bib entry for a reference manager. Example prompt: \"Cite arXiv 1706.03762 in APA.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["arxiv_id"],
+        "required": [
+          "arxiv_id"
+        ],
         "properties": {
-          "arxiv_id": { "type": "string", "description": "An arXiv ID like 2001.00001 or math/0603452, with an optional version such as v2, or an arxiv.org abs or pdf link." },
+          "arxiv_id": {
+            "type": "string",
+            "description": "An arXiv ID like 2001.00001 or math/0603452, with an optional version such as v2, or an arxiv.org abs or pdf link."
+          },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex", "all"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex",
+              "all"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee and bibtex, or all to get APA 7, MLA 9 and Chicago author date in one reply with a label above each one."
           }
@@ -322,7 +572,10 @@
       },
       "examples": [
         {
-          "input": { "arxiv_id": "2001.00001", "style": "apa7" },
+          "input": {
+            "arxiv_id": "2001.00001",
+            "style": "apa7"
+          },
           "output": "(Example) Formatted APA 7 preprint citation from arXiv, followed by a blank line and (From arXiv. Check it against your style guide.)"
         }
       ]
@@ -332,12 +585,25 @@
       "description": "Look up an ISBN on Open Library and format the book citation in APA 7, MLA 9, Chicago author date, Harvard, IEEE or BibTeX. Inputs: isbn (a 10 or 13 digit ISBN, dashes are fine) and style (apa7, mla9, chicago-ad, harvard, ieee, bibtex or all). Pass all to get all three styles in one reply, each one with its style name on the line above it. Pass bibtex to get one .bib entry for a reference manager. Example prompt: \"Cite ISBN 978-0-262-03384-8 in MLA 9.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["isbn"],
+        "required": [
+          "isbn"
+        ],
         "properties": {
-          "isbn": { "type": "string", "description": "A 10 or 13 digit ISBN. Dashes are fine." },
+          "isbn": {
+            "type": "string",
+            "description": "A 10 or 13 digit ISBN. Dashes are fine."
+          },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex", "all"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex",
+              "all"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee and bibtex, or all to get APA 7, MLA 9 and Chicago author date in one reply with a label above each one."
           }
@@ -358,23 +624,48 @@
       "description": "Fetch a web page and format it as a website citation in APA 7, MLA 9, Chicago author date, Harvard, IEEE or BibTeX. It reads the page title, the site name and the date from the page. Inputs: url (a full web address), style (apa7, mla9, chicago-ad, harvard, ieee, bibtex or all), and optional title, site_name and date to replace what the page gives. Pass all to get all three styles in one reply, each one with its style name on the line above it. Pass bibtex to get one .bib entry for a reference manager. Example prompt: \"Cite this page in APA: https://example.edu/study.\"",
       "inputSchema": {
         "type": "object",
-        "required": ["url"],
+        "required": [
+          "url"
+        ],
         "properties": {
-          "url": { "type": "string", "description": "A full web address, like https://example.edu/study." },
+          "url": {
+            "type": "string",
+            "description": "A full web address, like https://example.edu/study."
+          },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee", "bibtex", "all"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee",
+              "bibtex",
+              "all"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard, ieee and bibtex, or all to get APA 7, MLA 9 and Chicago author date in one reply with a label above each one."
           },
-          "title": { "type": "string", "description": "Use this title instead of the one on the page." },
-          "site_name": { "type": "string", "description": "Use this site name instead of the one on the page." },
-          "date": { "type": "string", "description": "Use this date instead of the one on the page, like 2026-10-14 or October 14, 2026." }
+          "title": {
+            "type": "string",
+            "description": "Use this title instead of the one on the page."
+          },
+          "site_name": {
+            "type": "string",
+            "description": "Use this site name instead of the one on the page."
+          },
+          "date": {
+            "type": "string",
+            "description": "Use this date instead of the one on the page, like 2026-10-14 or October 14, 2026."
+          }
         }
       },
       "examples": [
         {
-          "input": { "url": "https://example.edu/study", "style": "apa7" },
+          "input": {
+            "url": "https://example.edu/study",
+            "style": "apa7"
+          },
           "output": "*Study skills*. Example University. https://example.edu/study\n\n(From the page. Check it against your style guide.)"
         }
       ]
@@ -389,28 +680,57 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["family"],
+              "required": [
+                "family"
+              ],
               "properties": {
-                "family": { "type": "string", "description": "Last name" },
-                "given": { "type": "string", "description": "First and middle names" }
+                "family": {
+                  "type": "string",
+                  "description": "Last name"
+                },
+                "given": {
+                  "type": "string",
+                  "description": "First and middle names"
+                }
               }
             },
             "default": [],
             "description": "List of authors with family and optional given names."
           },
-          "year": { "type": "string", "description": "Publication year as text, like \"2020\"." },
-          "doi": { "type": "string", "description": "A DOI like 10.1038/nature14539, or a doi.org link. The lookup fills in the authors and the year." },
-          "isbn": { "type": "string", "description": "A 10 or 13 digit ISBN. Dashes are fine. The lookup fills in the authors and the year." },
-          "page": { "type": "string", "description": "Page number as text, like \"14\"." },
+          "year": {
+            "type": "string",
+            "description": "Publication year as text, like \"2020\"."
+          },
+          "doi": {
+            "type": "string",
+            "description": "A DOI like 10.1038/nature14539, or a doi.org link. The lookup fills in the authors and the year."
+          },
+          "isbn": {
+            "type": "string",
+            "description": "A 10 or 13 digit ISBN. Dashes are fine. The lookup fills in the authors and the year."
+          },
+          "page": {
+            "type": "string",
+            "description": "Page number as text, like \"14\"."
+          },
           "form": {
             "type": "string",
-            "enum": ["parenthetical", "narrative"],
+            "enum": [
+              "parenthetical",
+              "narrative"
+            ],
             "default": "parenthetical",
             "description": "parenthetical is the usual brackets, like (Smith & Jones, 2020, p. 14). narrative puts the author in your sentence and keeps the rest in brackets, like Smith and Jones (2020, p. 14)."
           },
           "style": {
             "type": "string",
-            "enum": ["apa7", "mla9", "chicago-ad", "harvard", "ieee"],
+            "enum": [
+              "apa7",
+              "mla9",
+              "chicago-ad",
+              "harvard",
+              "ieee"
+            ],
             "default": "apa7",
             "description": "Citation style. apa7, mla9, chicago-ad (Chicago author date), harvard or ieee."
           }
@@ -420,8 +740,14 @@
         {
           "input": {
             "authors": [
-              { "family": "Smith", "given": "John Kenneth" },
-              { "family": "Jones", "given": "Alice" }
+              {
+                "family": "Smith",
+                "given": "John Kenneth"
+              },
+              {
+                "family": "Jones",
+                "given": "Alice"
+              }
             ],
             "year": "2020",
             "page": "14",
@@ -432,8 +758,14 @@
         {
           "input": {
             "authors": [
-              { "family": "Smith", "given": "John Kenneth" },
-              { "family": "Jones", "given": "Alice" }
+              {
+                "family": "Smith",
+                "given": "John Kenneth"
+              },
+              {
+                "family": "Jones",
+                "given": "Alice"
+              }
             ],
             "year": "2020",
             "page": "14",
@@ -461,4 +793,3 @@
     }
   ]
 }
-

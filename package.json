@@ -1,6 +1,6 @@
 {
   "name": "student-citations-mcp",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Citation MCP server for AI apps. A citation generator that builds APA, MLA and Chicago citations from a DOI, an ISBN or typed details, with matching in text citations, works cited entries and BibTeX export for reference managers. No account.",
   "type": "module",
   "main": "build/src/index.js",
@@ -69,7 +69,10 @@
     "dissertation",
     "url citation",
     "web page citation",
-    "website citation"
+    "website citation",
+    "claude-desktop",
+    "claude-code",
+    "windsurf"
   ],
   "author": "AnonymousOnyx22",
   "license": "MIT",
@@ -77,7 +80,7 @@
     "type": "git",
     "url": "git+https://github.com/AnonymousOnyx22/student-citations-mcp.git"
   },
-  "homepage": "https://github.com/AnonymousOnyx22/student-citations-mcp#readme",
+  "homepage": "https://brightspacemcp.com/more-mcps/",
   "bugs": {
     "url": "https://github.com/AnonymousOnyx22/student-citations-mcp/issues"
   },
